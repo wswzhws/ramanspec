@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tauri 拉曼光谱仪</title>
+    <script type="module" src="/src/main.ts" defer></script>
+  </head>
+
+  <body>
+    <!-- 主应用容器 -->
+  <div class="app-container">
+
+    <!-- 左侧控制面板 -->
+    <aside class="control-panel">
+      <h1>拉曼光谱仪</h1>
+
+      <!-- 1. 激光器串口绑定 -->
+      <div class="form-group">
+        <label for="serial-port">激光器串口</label>
+        <div>
+          <select id="serial-port" class="select-field">
+            <option value="" disabled selected>选择串口...</option>
+          </select>
+          <button id="enable-laser-btn" class="btn btn-primary" disabled>使能</button>
+        </div>
+      </div>
+
+      <!-- 2. 光功率设定 -->
+      <div class="form-group">
+        <label for="optical-power">光功率设定 (mW)</label>
+        <input type="number" id="optical-power" class="input-field" value="300">
+      </div>
+
+      <!-- 3. 积分时间设定 -->
+      <div class="form-group">
+        <label for="integration-time">积分时间设定 (ms)</label>
+        <input type="number" id="integration-time" class="input-field" value="5000">
+      </div>
+
+      <!-- 4. 平均次数设定 -->
+      <div class="form-group">
+        <label for="averaging-count">平均次数设定</label>
+        <input type="number" id="averaging-count" class="input-field" value="1">
+      </div>
+
+      <!-- 9. 采样间隔时间 -->
+      <div class="form-group">
+        <label for="idle-time">间隔时间设定 (ms)</label>
+        <input type="number" id="idle-time" class="input-field" value="5000">
+      </div>
+
+      <!-- 5. 使能采样按钮 -->
+      <div class="button-group">
+        <button id="start-sampling-btn" class="btn btn-primary" disabled>采样</button>
+        <button id="cancel-sampling-btn" class="btn btn-primary" disabled>取消</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border-color);">
+
+      <!-- 6. 保存地址选择 -->
+      <div class="form-group">
+        <label for="save-path">保存地址</label>
+        <div>
+          <input type="text" id="save-path" class="input-field" placeholder="请选择保存路径..." readonly>
+        </div>
+      </div>
+
+      <!-- 7. 保存文件基本名 -->
+      <div class="form-group">
+        <label for="file-name">保存文件基本名</label>
+        <input type="text" id="file-name" class="input-field" placeholder="输入文件名">
+      </div>
+
+      <!-- 8. 文件保存选项 -->
+      <div class="checkbox-container">
+        <input type="checkbox" id="auto-save-checkbox">
+        <label for="auto-save-checkbox">自动保存</label>
+        <button id="manual-save-btn" class="btn btn-primary" disabled>手动保存</button>
+      </div>
+    </aside>
+
+    <!-- 右侧光谱图像显示区域 -->
+    <main class="spectrum-display">
+      <canvas id="spectrum-canvas"></canvas>
+    </main>
+  </div>
+  </body>
+</html>
+

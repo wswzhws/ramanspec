@@ -1,0 +1,241 @@
+:root {
+  --bg-color: #f0f0f0;
+  --surface-color: #fff;
+  --text-color: #2c3e50;
+  --primary-color: #3498db;
+  --primary-hover-color: #2980b9;
+  --border-color: #bdc3c7;
+  --input-bg: #f5f5f5;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+
+  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 0.9;
+
+  --control-panel-width: 280px;
+  --padding-horizontal: 6px;
+  --padding-vertical: 2px;
+  --gap-small: 0px;
+  --input-height: 26px;
+  --border-radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* 左侧控制面板 */
+.control-panel {
+  width: var(--control-panel-width);
+  background-color: var(--surface-color);
+  padding: var(--padding-vertical) var(--padding-horizontal);
+  box-shadow: 2px 0 8px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-small);
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+/* 标题 */
+.control-panel h1 {
+  font-size: 1.2rem;
+  margin-bottom: var(--gap-small);
+  padding-bottom: 12px;
+  color: var(--primary-color);
+  border-bottom: 1px solid var(--border-color);
+  user-select: text;
+}
+
+/* 表单分组 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  margin-bottom: var(--gap-small);
+}
+
+/* label */
+.form-group label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  user-select: text;
+}
+
+/* 输入框和下拉框 */
+.input-field,
+.select-field {
+  height: var(--input-height);
+  padding: 0 6px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--input-bg);
+  color: var(--text-color);
+  font-size: 0.9rem;
+  line-height: normal;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  appearance: none;
+  box-sizing: border-box;
+
+  /* 关键调整：取消默认100%宽度，改用flex伸缩 */
+  width: auto;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* 下拉框箭头 */
+.select-field {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-color) 50%),
+    linear-gradient(135deg, var(--text-color) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2.5px),
+    calc(100% - 14px) calc(50% - 2.5px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 28px;
+}
+
+/* 焦点 */
+.input-field:focus,
+.select-field:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* 按钮 */
+.btn {
+  padding: 0 8px;
+  height: var(--input-height);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.2s ease-in-out,
+    color 0.2s ease-in-out,
+    border-color 0.2s ease-in-out;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin-left: 8px; /* 保持按钮与select间距 */
+  flex-shrink: 0; /* 防止按钮缩小 */
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--surface-color);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover-color);
+  border-color: var(--primary-hover-color);
+}
+
+.btn:disabled {
+  background-color: #ecf0f1;
+  color: #bdc3c7;
+  border-color: #bdc3c7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 复选框容器 */
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+  justify-content: space-between;
+  margin-top: var(--gap-small);
+}
+
+/* 复选框 */
+.checkbox-container input[type="checkbox"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 3px;
+  background-color: var(--input-bg);
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkbox-container input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.checkbox-container input[type="checkbox"]:checked::before {
+  content: "✓";
+  color: #fff;
+  font-size: 1rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 右侧光谱图显示区 */
+.spectrum-display {
+  flex-grow: 1;
+  background-color: #ecf0f1;
+  border-left: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 8px;
+}
+
+/* 画布全填充 */
+#spectrum-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 处理串口选择 + 按钮横排，以及保存地址文本框 + 按钮横排 */
+.form-group > div {
+  display: flex;
+  gap: 0px;
+  align-items: center;
+  width: 100%;
+}
+
+/* hr边距缩小 */
+hr {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid var(--border-color);
+}
